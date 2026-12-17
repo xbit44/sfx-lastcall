@@ -103,3 +103,53 @@ assert run(output=otherout)==demo
 config(ExcludeCallers=', '.join(s[0] for s in samples))
 assert not any(text(run())[11:21])
 print('PASS long calls, legacy records, terminal controls, invalid settings, atomic preservation, custom output and empty results')
+
+# SFX flags a bulletin as new based on its modification time. Pin it well
+# in the past so even a fast rewrite on a coarse filesystem is detectable.
+bulletin=other/'bullet3.ans'
+def stamp():
+    st=bulletin.stat()
+    return st.st_mtime_ns,st.st_ino
+
+def pin():
+    os.utime(bulletin,(946684800,946684800))
+    return stamp()
+
+def unchanged(expected):
+    before=pin()
+    assert run(output=bulletin)==expected
+    assert stamp()==before,'unchanged bulletin was rewritten'
+
+config(Output=bulletin,UniqueCallers='No',ExcludeCallers='Sysop')
+save(blocks[0])
+first=run(output=bulletin)
+hidden=call('SYSOP',201,start,70)
+save(blocks[0]+hidden)
+unchanged(first)
+unchanged(first)
+save(blocks[0]+hidden+call('Sysop',202,start,50,kind='quick'))
+unchanged(first)
+before=pin()
+save(blocks[0]+hidden+blocks[1])
+second=run(output=bulletin)
+assert first!=second and stamp()[0]!=before[0] and 'Mellie' in text(second)[11]
+unchanged(second)
+
+# Same length, different bytes. Detect a color-only edit and a replacement
+# with the wrong last byte, then repair truncated or missing output.
+config(Output=bulletin,UniqueCallers='No',ExcludeCallers='Sysop',AliasColors='5,1')
+before=pin()
+recolored=run(output=bulletin)
+assert len(recolored)==len(second) and recolored!=second and stamp()[0]!=before[0]
+unchanged(recolored)
+for damaged in [recolored[:-1]+b'!',recolored[:-1],recolored+b'!',b'']:
+    bulletin.write_bytes(damaged)
+    before=pin()
+    assert run(output=bulletin)==recolored and stamp()[0]!=before[0]
+bulletin.unlink()
+assert run(output=bulletin)==recolored
+save(hidden)
+empty=run(output=bulletin)
+assert not any(text(empty)[11:21])
+unchanged(empty)
+print('PASS excluded logoffs, repeat runs, timestamp and file identity, visible changes, recovery and empty bulletin')

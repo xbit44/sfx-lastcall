@@ -1,4 +1,4 @@
-LAST CALL 1.1b FOR SPITFIRE-X BBS
+LAST CALL 1.2b FOR SPITFIRE-X BBS
 Windows x86, Linux x86-64 and FreeBSD amd64
 
 Last Call reads completed sessions from SFX's caller log and builds one
@@ -6,10 +6,17 @@ static ANSI file. It runs after the call. No caller interaction, drop file,
 database access, background service or changes to SFXConfig are required
 to generate the file.
 
-UPDATING FROM 1.0b
-------------------
+UPDATING FROM 1.0b OR 1.1b
+--------------------------
 Replace only the executable. Keep your lastcall.cfg and lastcall-x.ans.
 Run Last Call once to refresh your bulletin or wait for the next logoff.
+
+Starting in 1.2b, Last Call compares the generated ANSI with the current
+bulletin. If they match, it reports "unchanged" and exits successfully.
+The file keeps its timestamp, so an excluded caller logging off will not
+trigger another new bulletin notice. Changes to visible calls, colors or
+artwork still refresh the bulletin. Missing output is created as usual.
+No configuration or logoff script changes are needed.
 
 MarkNewCallers=Yes under [Callers] puts an asterisk and a space before
 the name on the call when SFX recorded a completed registration. A later
@@ -44,7 +51,7 @@ command manually or schedule it to refresh the display periodically.
    To publish directly to your SFX display folder, remove the semicolon
    from one Output example and edit the path. Use a separate .ans file
    in an existing writable directory. Do not point it at existing artwork
-   you want to keep. The program replaces that file on successful runs.
+   you want to keep. Last Call replaces the file only when it changes.
 
 3. Run it once from the SFX root after at least one completed call.
 

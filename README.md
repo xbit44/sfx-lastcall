@@ -8,6 +8,10 @@ Turn the last ten completed calls on your [Spitfire-X BBS](https://github.com/xb
 
 *SyncTERM with fictional callers. An asterisk marks the call when the user registered. Dur shows whole minutes, with `<1` for a call under a minute.*
 
+## When the bulletin updates
+
+Last Call 1.2b leaves the file and its timestamp alone when the generated ANSI is identical. An excluded Sysop can log off repeatedly without triggering a new bulletin notice. If a visible call, a setting or an artwork edit changes the display, Last Call replaces the file on the next run. Missing output is created automatically.
+
 ## Get started
 
 Use SFX b31 or newer. **On b31, run Last Call manually or on a schedule.** Automatic updates after each call require the logoff hook in SFX b32 or later.
@@ -22,7 +26,7 @@ Use SFX b31 or newer. **On b31, run Last Call manually or on a schedule.** Autom
 | Windows x86 | `Doors\LastCall\LastCall.exe` | `Config\SFLOGOFF.BAT` |
 | Linux x86-64 and FreeBSD amd64 | `./doors/lastcall/lastcall` | `config/sflogoff.sh` |
 
-**Upgrading from 1.0b?** Replace only the executable. Keep your artwork and settings. The new caller marker turns on automatically when the alias has room for it.
+**Upgrading from 1.0b or 1.1b?** Replace only the executable. Keep your artwork and settings. The new caller marker turns on automatically when the alias has room for it.
 
 ## Choose what callers see
 

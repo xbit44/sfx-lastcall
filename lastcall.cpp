@@ -454,6 +454,17 @@ static string render(const Config& cfg,const vector<Call>& calls){
     for(auto& line:rows)out+=line+"\r\n";
     return out+"\x1b[0m";
 }
+// SFX checks the bulletin's modification time. Compare the rendered bytes
+// before creating a temporary file, even when the log or settings changed.
+static bool matches_output(const fs::path& target,const string& data){
+    if(!fs::exists(target)||fs::file_size(target)!=data.size())return false;
+    std::ifstream file(target,std::ios::binary);
+    check(file.good(),"Cannot compare existing bulletin "+target.u8string());
+    string current(data.size(),'\0');
+    file.read(current.data(),static_cast<std::streamsize>(current.size()));
+    check(file.good(),"Cannot read existing bulletin "+target.u8string());
+    return current==data;
+}
 static void publish(const fs::path& target,const string& data){
     auto tmp=target;
 #ifdef _WIN32
@@ -482,8 +493,11 @@ int main(){
         auto dir=folder();
         Config cfg(dir);
         auto calls=collect(cfg,dir);
-        publish(cfg.out,render(cfg,calls));
-        std::cout<<"Last Call 1.1b - wrote "<<calls.size()<<" row(s) to "<<cfg.out.u8string()<<"\n";
+        const auto data=render(cfg,calls);
+        const bool unchanged=matches_output(cfg.out,data);
+        if(!unchanged)publish(cfg.out,data);
+        std::cout<<"Last Call 1.2b - "<<(unchanged?"unchanged ":"wrote ")
+                 <<calls.size()<<" row(s) "<<(unchanged?"in ":"to ")<<cfg.out.u8string()<<"\n";
         return 0;
     }catch(const std::exception& e){std::cerr<<"Last Call: "<<e.what()<<"\n";return 1;}
 }
