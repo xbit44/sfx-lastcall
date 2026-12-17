@@ -36,8 +36,11 @@ Use SFX b31 or newer for the current caller log format. For automatic
 updates use SFX b32 or later with its logoff script. With b31 run the
 command manually or schedule it to refresh the display periodically.
 
-1. Extract the LastCall directory under your board's Doors folder.
-   On Linux or FreeBSD extract the lower-case lastcall directory into doors.
+Package 1.2b-r1 has the same program as 1.2b. No reinstall is needed.
+The archive has FILE_ID.DIZ at the root and no enclosing folder.
+
+1. Create Doors\LastCall on Windows or doors/lastcall on Linux or FreeBSD.
+   Extract the matching platform archive directly into that folder.
    Keep the program, lastcall.cfg and lastcall-x.ans together.
 
 2. Edit lastcall.cfg. The commented SFXPath and Output examples are optional.

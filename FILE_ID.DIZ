@@ -1,0 +1,7 @@
+SFX Last Call 1.2b-r1 Source
+Generate an ANSI bulletin of the last ten
+completed calls on Spitfire-X BBS.
+Unchanged bulletins keep their timestamp.
+Flat packages with root FILE_ID.DIZ.
+Released: Dec-17-2026
+https://github.com/xbit44/sfx-lastcall

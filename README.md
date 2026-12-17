@@ -16,7 +16,9 @@ Last Call 1.2b leaves the file and its timestamp alone when the generated ANSI i
 
 Use SFX b31 or newer. **On b31, run Last Call manually or on a schedule.** Automatic updates after each call require the logoff hook in SFX b32 or later.
 
-1. Extract the package into your board's Doors directory. Keep the program, `lastcall.cfg` and `lastcall-x.ans` together.
+Package revision **1.2b-r1** contains the same executable as 1.2b. Existing 1.2b installations need no update. For BBS file lists, use the attached platform archive or the flat `LastCall-1.2b-r1-Source.zip`. Each includes `FILE_ID.DIZ` at the root.
+
+1. Create `Doors\LastCall` on Windows or `doors/lastcall` on Linux and FreeBSD. Extract the platform archive directly inside that folder. Keep the program, `lastcall.cfg` and `lastcall-x.ans` together.
 2. After at least one completed call, run the command below from your BBS root. Check the generated `lastcall.ans` beside the executable.
 3. Set `Output` in `lastcall.cfg` to the ANSI bulletin file you want to refresh. Use a separate filename and an existing directory. Keep your template as `lastcall-x.ans`.
 4. On boards with the logoff hook, append the command to the indicated script. Keep any existing commands. A logon script is unnecessary.
