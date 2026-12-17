@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.ans binary
+*.png binary
+*.cpp -text whitespace=cr-at-eol
+*.cfg -text whitespace=cr-at-eol
+*.ps1 text eol=crlf

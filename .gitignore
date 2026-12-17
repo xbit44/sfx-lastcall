@@ -1,0 +1,10 @@
+__pycache__/
+*.obj
+*.exe
+/lastcall
+/lastcall.ans
+/example.ans
+/check-*/
+/tests/check-/
+/tests/check-*/
+/tests/*.ans
